@@ -704,19 +704,51 @@
         stampEl.textContent = "Papan pantau TikTok + Shopee Affiliate · data cadangan per 8 Des 2026 (database Jakarta belum terjangkau)";
       }
 
-      function loadBoard() {
+      function setNoticeMirror(updatedAt) {
+        noticeEl.classList.add("ok");
+        noticeTitle.textContent = "Data cermin (jalur cadangan)";
+        noticeText.textContent = "Database Jakarta belum terjangkau langsung dari perangkat ini, jadi papan membaca cermin data yang diterbitkan met di alamat yang sama dengan halaman ini. Isinya sama, diperbarui met tiap sinkron.";
+        stampEl.textContent = "Papan pantau TikTok + Shopee Affiliate · data per " + updatedAt + " dari cermin GitHub";
+      }
+      function saveBoardCache(data) {
+        try { localStorage.setItem("boardCacheV1", JSON.stringify(data)); } catch (e) {}
+      }
+      function fetchBoardFirestore() {
         return fetch(BOARD_URL).then(function (res) {
           if (!res.ok) throw new Error("HTTP " + res.status);
           return res.json();
         }).then(function (doc) {
           var raw = doc && doc.fields && doc.fields.data && doc.fields.data.stringValue;
           if (!raw) throw new Error("field data kosong");
-          var data = JSON.parse(raw);
+          return JSON.parse(raw);
+        });
+      }
+      function loadBoard() {
+        return fetchBoardFirestore().catch(function () {
+          return fetchBoardFirestore();
+        }).then(function (data) {
+          saveBoardCache(data);
           renderBoard(normBoard(data));
           setNoticeLive(data.updated_at || "terbaru");
         }).catch(function () {
-          renderBoard(normBoard(FALLBACK));
-          setNoticeFallback();
+          return fetch("board.json?ts=" + Date.now()).then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          }).then(function (data) {
+            saveBoardCache(data);
+            renderBoard(normBoard(data));
+            setNoticeMirror(data.updated_at || "terbaru");
+          });
+        }).catch(function () {
+          var cached = null;
+          try { cached = JSON.parse(localStorage.getItem("boardCacheV1") || "null"); } catch (e) {}
+          if (cached) {
+            renderBoard(normBoard(cached));
+            setNoticeMirror(cached.updated_at || "terakhir diterima");
+          } else {
+            renderBoard(normBoard(FALLBACK));
+            setNoticeFallback();
+          }
         });
       }
 
