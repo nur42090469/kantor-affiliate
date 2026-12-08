@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08 20:57 WIB",
+ "updated_at": "2026-12-08 21:59 WIB",
  "summary": "skrip 10 - render 5 - terposting 0",
  "episodes": [
   {
@@ -189,6 +189,11 @@
    "04": {
     "product": "Gembok Cakram Alarm 110 dB ZACRO",
     "search_keyword": "gembok cakram alarm ZACRO",
+    "status": "BELUM - belum diunggah; posting lewat aplikasi"
+   },
+   "03": {
+    "product": "Holder HP Motor Waterproof 360",
+    "search_keyword": "holder hp motor waterproof",
     "status": "BELUM - belum diunggah; posting lewat aplikasi"
    }
   }
