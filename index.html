@@ -466,6 +466,12 @@
         b.addEventListener("click", function () { sendCommand(episode, kind, text, b); });
         return b;
       }
+      function openButton(label, url) {
+        var b = el("button", "", label);
+        b.type = "button";
+        b.addEventListener("click", function () { window.location.href = url; });
+        return b;
+      }
 
       /* ---------- Render papan ---------- */
 
@@ -523,11 +529,15 @@
             card.appendChild(metaLine);
           }
 
-          card.appendChild(el("p", "cmd-label", "Perintah untuk Ep" + e.ep));
+          card.appendChild(el("p", "cmd-label", "Aksi untuk Ep" + e.ep));
           var grid = el("div", "cmd-grid");
+          var prod = board.products.filter(function (p) { return p.ep === e.ep; })[0];
+          var prodLink = prod && prod.link ? prod.link : null;
+          var vidUrl = e.postedUrl || e.videoUrl || (isEp02Note ? EP02_NOTE.url : null) || "https://www.tiktok.com/@eldiablo27l";
           grid.appendChild(cmdButton("Posting sekarang", e.ep, "posting", "Posting sekarang Ep" + e.ep, true));
-          grid.appendChild(cmdButton("Tambahkan ke etalase", e.ep, "etalase", "Tambahkan ke etalase Ep" + e.ep));
-          grid.appendChild(cmdButton("Cek keranjang", e.ep, "cek_keranjang", "Cek keranjang Ep" + e.ep));
+          if (prodLink) grid.appendChild(openButton("Tambahkan ke etalase — buka produknya", prodLink));
+          else grid.appendChild(cmdButton("Tambahkan ke etalase", e.ep, "etalase", "Tambahkan ke etalase Ep" + e.ep));
+          grid.appendChild(openButton("Cek keranjang — buka videonya", vidUrl));
           grid.appendChild(cmdButton("Render", e.ep, "render", "Render Ep" + e.ep));
           card.appendChild(grid);
 
