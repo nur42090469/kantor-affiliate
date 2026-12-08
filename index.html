@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f5f7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101216" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Affiliate" />
+    <link rel="apple-touch-icon" href="data:image/png;base64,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" />
+    <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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" />
+    <title>Kantor Affiliate — Pantau HP</title>
+    <style>
+      :root {
+        --bg: #f4f5f7;
+        --surface: #ffffff;
+        --surface-2: #eceef1;
+        --ink: #171a1e;
+        --ink-2: #565d66;
+        --line: #d8dce1;
+        --accent: #c2410c;
+        --accent-ink: #ffffff;
+        --ok: #166534;
+        --ok-bg: #dcfce7;
+        --warn: #92400e;
+        --warn-bg: #fef3c7;
+        --bad: #991b1b;
+        --bad-bg: #fee2e2;
+        --shopee: #d63c1e;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101216;
+          --surface: #1a1d22;
+          --surface-2: #24282e;
+          --ink: #eceef1;
+          --ink-2: #a3abb5;
+          --line: #33383f;
+          --accent: #f0732f;
+          --accent-ink: #17100a;
+          --ok: #86efac;
+          --ok-bg: #14532d;
+          --warn: #fcd34d;
+          --warn-bg: #451a03;
+          --bad: #fca5a5;
+          --bad-bg: #450a0a;
+          --shopee: #ff6a4d;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 48px; }
+      h1 { font-size: 1.55rem; line-height: 1.2; margin: 0 0 4px; letter-spacing: -0.01em; }
+      h2 { font-size: 1.15rem; margin: 34px 0 6px; letter-spacing: -0.01em; }
+      h2 .sub { display: block; font-size: 0.85rem; font-weight: 400; color: var(--ink-2); margin-top: 2px; }
+      p { margin: 0 0 10px; }
+      a { color: var(--accent); }
+      .stamp { color: var(--ink-2); font-size: 0.9rem; margin: 0; }
+      .notice {
+        margin-top: 14px;
+        background: var(--warn-bg);
+        color: var(--warn);
+        border-radius: var(--radius);
+        padding: 12px 14px;
+        font-size: 0.92rem;
+      }
+      .notice.ok { background: var(--ok-bg); color: var(--ok); }
+      .notice strong { display: block; margin-bottom: 2px; }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px; }
+      @media (min-width: 640px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+      .stat .num { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+      .stat .lbl { font-size: 0.82rem; color: var(--ink-2); margin-top: 2px; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 14px;
+        margin-top: 12px;
+      }
+      .card-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .ep-badge {
+        background: var(--ink); color: var(--bg);
+        font-weight: 700; font-size: 0.85rem;
+        border-radius: 8px; padding: 2px 9px; white-space: nowrap;
+      }
+      .card-head h3 { margin: 0; font-size: 1.02rem; line-height: 1.3; flex: 1 1 200px; }
+      .meta { color: var(--ink-2); font-size: 0.88rem; margin-top: 4px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .chip { font-size: 0.78rem; font-weight: 600; border-radius: 999px; padding: 3px 10px; background: var(--surface-2); color: var(--ink-2); }
+      .chip.ok { background: var(--ok-bg); color: var(--ok); }
+      .chip.warn { background: var(--warn-bg); color: var(--warn); }
+      .chip.bad { background: var(--bad-bg); color: var(--bad); }
+      .alert {
+        margin-top: 12px; border-radius: 10px; padding: 10px 12px; font-size: 0.9rem;
+        background: var(--bad-bg); color: var(--bad);
+      }
+      .alert a { color: inherit; font-weight: 700; }
+      .cmd-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); margin: 14px 0 8px; }
+      .cmd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      button {
+        font: inherit; font-size: 0.9rem; font-weight: 600;
+        min-height: 44px; border-radius: 10px; cursor: pointer;
+        border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+        padding: 8px 10px;
+      }
+      button:active { transform: translateY(1px); }
+      button:disabled { opacity: 0.55; cursor: wait; }
+      button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      button.ghost { background: transparent; }
+      .kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; font-size: 0.92rem; margin-top: 8px; }
+      .kv dt { color: var(--ink-2); }
+      .kv dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+      .caption-box {
+        background: var(--surface-2); border-radius: 10px; padding: 12px;
+        font-size: 0.92rem; margin-top: 8px; overflow-wrap: anywhere;
+      }
+      .gate { list-style: none; margin: 10px 0 0; padding: 0; font-size: 0.92rem; }
+      .gate li { padding: 6px 0 6px 26px; position: relative; border-top: 1px solid var(--line); }
+      .gate li:first-child { border-top: none; }
+      .gate li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 12px; height: 12px; border: 2px solid var(--ink-2); border-radius: 3px; }
+      textarea {
+        width: 100%; font: inherit; min-height: 84px; resize: vertical;
+        border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+        background: var(--surface); color: var(--ink);
+      }
+      .req-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-top: 10px; }
+      .req-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .req-kind { font-weight: 700; font-size: 0.92rem; }
+      .req-time { color: var(--ink-2); font-size: 0.82rem; margin-left: auto; white-space: nowrap; }
+      .req-text { margin-top: 6px; font-size: 0.95rem; overflow-wrap: anywhere; }
+      .req-note { background: var(--surface-2); border-radius: 10px; padding: 9px 11px; font-size: 0.9rem; margin-top: 8px; overflow-wrap: anywhere; }
+      .req-note .lbl { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 2px; }
+      .steps { margin: 6px 0 0; padding-left: 22px; font-size: 0.95rem; }
+      .steps li { padding: 3px 0; }
+      .steps .alt { color: var(--ink-2); font-size: 0.9rem; }
+      .empty-note { color: var(--ink-2); font-size: 0.92rem; margin-top: 10px; }
+      details.day { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin-top: 8px; }
+      details.day summary {
+        cursor: pointer; padding: 12px 14px; font-weight: 700; min-height: 44px;
+        display: flex; align-items: center; gap: 8px; list-style: none;
+      }
+      details.day summary::-webkit-details-marker { display: none; }
+      details.day summary .when { font-weight: 400; color: var(--ink-2); font-size: 0.88rem; }
+      details.day .slots { padding: 0 14px 12px; }
+      .slot { border-top: 1px solid var(--line); padding: 8px 0; font-size: 0.92rem; }
+      .slot:first-child { border-top: none; }
+      .slot .time { font-weight: 700; }
+      .slot .prob { color: var(--ink-2); }
+      .toast {
+        position: fixed; left: 50%; transform: translateX(-50%) translateY(20px);
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 16px);
+        background: var(--ink); color: var(--bg); border-radius: 999px;
+        padding: 10px 18px; font-size: 0.9rem; font-weight: 600;
+        opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+        max-width: calc(100vw - 32px); text-align: center; z-index: 50;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      .platform-tag { font-size: 0.78rem; font-weight: 700; border-radius: 999px; padding: 3px 10px; }
+      .platform-tag.tt { background: var(--ink); color: var(--bg); }
+      .platform-tag.sp { background: var(--shopee); color: #fff; }
+      footer { margin-top: 40px; color: var(--ink-2); font-size: 0.85rem; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Kantor Affiliate — Pantau HP</h1>
+        <p class="stamp" id="stamp">Papan pantau TikTok + Shopee Affiliate · menghubungi database Jakarta…</p>
+        <div class="notice" id="notice">
+          <strong id="noticeTitle">Menghubungi database Jakarta…</strong>
+          <span id="noticeText">Papan ini sedang mengambil data terbaru dari Firestore (proyek kantor-affiliate-bridge, region Jakarta).</span>
+        </div>
+        <div class="toolbar">
+          <button type="button" id="reloadBtn">Muat ulang papan + perintah</button>
+        </div>
+      </header>
+
+      <h2 style="margin-top:26px">Pasang ke layar utama <span class="sub">Biar halaman ini terasa seperti aplikasi di HP — ikon sendiri di layar utama, terbuka full-screen tanpa bilah alamat browser.</span></h2>
+      <div class="card" style="margin-top:8px">
+        <ol class="steps">
+          <li>Buka halaman ini di <strong>Chrome</strong> (Android).</li>
+          <li>Ketuk menu <strong>⋮</strong> di kanan atas, lalu pilih <strong>“Tambahkan ke layar Utama”</strong> (di sebagian versi Chrome tulisannya “Instal aplikasi”).</li>
+          <li>Ketuk <strong>“Tambahkan”</strong> / <strong>“Instal”</strong> — ikon <strong>Affiliate</strong> muncul di layar utama seperti aplikasi; ketuk ikon itu kapan pun untuk membuka papan ini full-screen.</li>
+          <li class="alt">Di iPhone (Safari): ketuk tombol Bagikan, lalu “Tambahkan ke Layar Utama”.</li>
+        </ol>
+      </div>
+
+      <section class="stats" aria-label="Ringkasan antrean">
+        <div class="stat"><div class="num" id="statSkrip">–</div><div class="lbl">Skrip episode selesai</div></div>
+        <div class="stat"><div class="num" id="statRender">–</div><div class="lbl">Video sudah render</div></div>
+        <div class="stat"><div class="num" id="statEtalase">–</div><div class="lbl">Produk sudah di etalase TikTok</div></div>
+        <div class="stat"><div class="num" id="statPosted">–</div><div class="lbl">Terposting tercatat di antrean (Ep02 tayang di luar catatan ini — tanpa keranjang)</div></div>
+      </section>
+
+      <h2>Antrean episode <span class="sub">Program 30 hari · 3 slot/hari pukul 11:30 / 16:30 / 19:30 WIB. Tombol perintah mengirim langsung ke met lewat database Jakarta — jalannya perintah bisa dipantau di daftar Permintaan saya di bawah.</span></h2>
+      <div id="episodes"></div>
+
+      <h2>Paket posting <span class="sub">Caption asli dari data tools + ceklist gerbang sebelum posting.</span></h2>
+      <div id="packages"></div>
+
+      <h2>Etalase TikTok <span class="sub">Akun @eldiablo27l · aturan: produk WAJIB sudah di etalase sebelum videonya diposting. Komisi dipilih terbesar hanya di antara listing produk yang persis sama (rating ≥ 4,7).</span></h2>
+      <div id="showcase"></div>
+
+      <h2>Shopee Affiliate <span class="sub">Akun cecep_hidayat12 · afiliasi NYARIS TERKENAL.</span></h2>
+      <div id="shopee"></div>
+
+      <h2>Perintah bebas <span class="sub">Tulis perintah apa pun — terkirim langsung ke met lewat database Jakarta, tanpa salin-tempel.</span></h2>
+      <div class="card">
+        <label for="freeCmd" class="cmd-label" style="margin-top:0">Teks perintah</label>
+        <textarea id="freeCmd" placeholder="Contoh: posting Ep04 besok pagi, etalase dulu baru tayang"></textarea>
+        <div class="cmd-grid" style="margin-top:10px">
+          <button type="button" class="primary" id="sendFree">Kirim perintah ke met</button>
+          <button type="button" class="ghost" id="clearFree">Bersihkan</button>
+        </div>
+      </div>
+
+      <h2>Permintaan saya <span class="sub">Perintah yang sudah terkirim dari halaman ini ke kotak surat cloud (Firestore, Jakarta). met yang membaca, menjalankan, dan memperbarui statusnya dari sisi Muse: menunggu → diproses → selesai, lengkap dengan catatan hasilnya.</span></h2>
+      <div class="toolbar" style="margin-top:10px">
+        <button type="button" id="reloadReqBtn">Muat ulang daftar perintah</button>
+      </div>
+      <div id="requests"><p class="empty-note">Memuat daftar perintah dari database Jakarta…</p></div>
+
+      <h2>Kalender 30 hari <span class="sub">90 slot · 9 Des 2026 – 7 Jan 2027 · ketuk hari untuk melihat 3 slotnya. Sudut: A = masalah harian rider, B = musim hujan / ojol, C = gaya custom &amp; touring.</span></h2>
+      <div id="calendar"></div>
+
+      <footer>
+        <p>Halaman publik ini tersambung langsung ke database cloud Firestore — proyek kantor-affiliate-bridge, region asia-southeast2 (Jakarta). Papan dibaca dari dokumen board_state yang diperbarui met dari data produksi; perintah dari tombol di halaman ini ditulis ke koleksi commands di database yang sama, dijalankan met, dan statusnya ditulis balik ke sana. Bila database tidak terjangkau, halaman menampilkan data cadangan tertanam per 8 Des 2026 (ANTRIAN.md, ETALASE.md, tools/etalase.json, tools/shopee.json, tools/captions.json, KALENDER-30HARI.md) dan menandainya sebagai data cadangan.</p>
+      </footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      "use strict";
+
+      /* ---------- Koneksi Firestore (REST, tanpa SDK) ----------
+         Konfigurasi web Firebase memang dirancang publik. */
+      var FB_API_KEY = "AIzaSyBH6IitIZmrNLwk6wFRf2O7cpz339CYj2o";
+      var FS_BASE = "https://firestore.googleapis.com/v1/projects/kantor-affiliate-bridge/databases/(default)/documents";
+      var BOARD_URL = FS_BASE + "/board_state/main?key=" + FB_API_KEY;
+      var COMMANDS_URL = FS_BASE + "/commands?key=" + FB_API_KEY;
+
+      /* ---------- Data cadangan tertanam (per 8 Des 2026) ----------
+         Ditampilkan hanya bila database Jakarta tidak terjangkau. */
+      var FALLBACK = {
+        updated_at: "8 Des 2026",
+        episodes: [
+          { ep: "01", name: "Sein retro LED", folder: "01-sein-retro-led", schedule: "Jadwal menyusul", script: true, render: true, showcase: null, posted: null },
+          { ep: "02", name: "Spion cembung 180°", folder: "02-spion-cembung", schedule: "Hari 1 · Rab 9 Des · slot 1 (11:30)", script: true, render: true, showcase: false, posted: false, postedChip: "Tayang — tanpa keranjang", postedKind: "bad",
+            liveNote: "Sudah tayang TANPA keranjang — video tayang sebelum produk masuk etalase.",
+            videoUrl: "https://www.tiktok.com/@eldiablo27l/video/7716854172347272454" },
+          { ep: "03", name: "Holder HP waterproof", folder: "03-holder-hp-waterproof", schedule: "Hari 1 · Rab 9 Des · slot 3 (19:30)", script: true, render: true, showcase: false, posted: false },
+          { ep: "04", name: "Gembok cakram alarm", folder: "04-gembok-cakram-alarm", schedule: "Hari 2 · Kam 10 Des · slot 1 (11:30)", script: true, render: true, showcase: false, posted: false },
+          { ep: "05", name: "Sein LED retro", folder: "05-sein-led-retro", schedule: "Hari 1 · Rab 9 Des · slot 2 (16:30)", script: true, render: true, showcase: false, posted: false },
+          { ep: "06", name: "Sarung tangan retro", folder: "06-sarung-tangan-retro", schedule: "Hari 2 · Kam 10 Des · slot 2 (16:30)", script: true, render: false, showcase: false, posted: false },
+          { ep: "07", name: "Spion bar-end", folder: "07-spion-bar-end", schedule: "Hari 2 · Kam 10 Des · slot 3 (19:30)", script: true, render: false, showcase: false, posted: false },
+          { ep: "08", name: "Jas hujan setelan", folder: "08-jas-hujan-setelan", schedule: "Hari 3 · Jum 11 Des · slot 1 (11:30)", script: true, render: false, showcase: false, posted: false },
+          { ep: "09", name: "Lampu kabut mini", folder: "09-lampu-kabut-mini", schedule: "Hari 3 · Jum 11 Des · slot 2 (16:30)", script: true, render: false, showcase: false, posted: false },
+          { ep: "10", name: "USB charger motor", folder: "10-usb-charger-motor", schedule: "Hari 3 · Jum 11 Des · slot 3 (19:30)", script: true, render: false, showcase: false, posted: false }
+        ],
+        products: [
+          { ep: "02", product: "Spion Cembung Motor 180 Derajat Universal Anti Blind Spot", seller: "maszeko89", rating: "4,7", commission: "belum tercatat", inShowcase: false, link: "https://shop-id.tokopedia.com/view/product/1736451466271688128" },
+          { ep: "03", product: "Holder HP Motor Waterproof Anti Air 360 SOTHYS", seller: "Sothys.case.id", rating: "BELUM VERIFIKASI", commission: "belum tercatat", inShowcase: false, link: "https://shop-id.tokopedia.com/view/product/1736060672949716701" },
+          { ep: "04", product: "ZACRO Gembok Cakram Alarm Disc Lock 110dB", seller: "Zacro Shop", rating: "4,9", commission: "belum tercatat", inShowcase: false, link: "https://shop-id.tokopedia.com/view/product/1729636301404343097" },
+          { ep: "05", product: "Lampu Sein Classic GT Mini 45 LED Bornfree", seller: "Day Part", rating: "5,0", commission: "belum tercatat", inShowcase: false, link: "https://www.tokopedia.com/day-part-336/lampu-sein-classic-gt-mini-45-led-import-bornfree-mika-kuning-dan-putih-lampu-sen-gt-mini-klasik-45-led-samping-led-lampu-reting-reteng-gt-mata-kucing-pnp-honda-gl-100-gl-125-cb-monkay-monkey-japstyle-turn-signal-gt-mini-impor-bornfree-motor-jadul-besi-1732240052420511476" },
+          { ep: "06", product: "Rexs Gloves Sarung Tangan Kulit Domba Asli Full Finger", seller: "Rexs Official", rating: "4,9", commission: "belum tercatat", inShowcase: false, link: "https://www.tokopedia.com/rexsleather/rexs-gloves-sarung-tangan-motor-kulit-asli-pria-wanita-full-finger-stylish-safety-1729908357847418741" },
+          { ep: "07", product: "Spion Jalu Bulat Bar End Cafe Racer", seller: "Lucky Guys (luckygusystore)", rating: "4,9", commission: "belum tercatat", inShowcase: false, link: "https://www.tokopedia.com/luckyguys/spion-jalu-bulat-cembung-universal-bar-end-rizoma" },
+          { ep: "08", product: "MYRO Jas Hujan Setelan", seller: "MYRO", rating: "BELUM VERIFIKASI", commission: "belum tercatat", inShowcase: false, link: "https://shop-id.tokopedia.com/view/product/1735195962378519552" },
+          { ep: "09", product: "Lampu Tembak Sorot Kabut 3 Mata LED XY-11 Visigord", seller: "Visigord LED", rating: "BELUM VERIFIKASI", commission: "belum tercatat", inShowcase: false, link: "https://shop-id.tokopedia.com/pdp/lampu-tembak-sorot-3-mata-led-xy-11-waterproof-hemat-energi/1733401518880883895" },
+          { ep: "10", product: "OTOHEROES USB Charger Motor 2 Port 4.2A Voltmeter Y451", seller: "OTOHEROES", rating: "BELUM VERIFIKASI", commission: "belum tercatat", inShowcase: false, link: "https://shop-id.tokopedia.com/pdp/usb-charger-motor-2-port-4-2a-otoheroes-tahan-air-layar-led-voltase-pengisian-aman/1730915753749218427" }
+        ],
+        captions: {
+          "02": "Yang bikin celaka itu blind spot, bukan jalanannya! Spion cembung 180° ini bikin belakang kelihatan jelas, nggak perlu noleh lagi. Cek keranjang kuningnya sekarang! #spionmotor #blindspot #aksesorismotor #motorcustom #riderindonesia",
+          "04": "Motor kamu digeser orang pas parkir, dan kamu nggak bakal dengar apa-apa... kecuali pakai ini. Gembok cakram alarm 110 dB: digeser dikit, langsung teriak! Cek keranjang kuning! #gembokcakram #antimaling #aksesorismotor #keamananmotor"
+        },
+        shopee: {
+          account: "cecep_hidayat12",
+          affiliateName: "NYARIS TERKENAL",
+          note: "Shopee Video TIDAK bisa pasang produk afiliasi lewat web (Creator Center = analitik saja; Seller Centre cuma produk toko sendiri). Posting afiliasi hanya lewat aplikasi Shopee. Caption web maks 150 karakter.",
+          items: [
+            { ep: "02", product: "Spion Cembung 180 Derajat Motor", keyword: "spion cembung 180 derajat motor", status: "BELUM — video draft di Seller Centre tanpa produk; posting ulang lewat aplikasi" },
+            { ep: "04", product: "Gembok Cakram Alarm 110 dB ZACRO", keyword: "gembok cakram alarm ZACRO", status: "BELUM — belum diunggah; posting lewat aplikasi" }
+          ]
+        }
+      };
+
+      /* Catatan produksi yang tetap berlaku apa pun sumber datanya:
+         Ep02 memang sudah tayang tanpa keranjang (di luar catatan antrean). */
+      var EP02_NOTE = {
+        chip: "Tayang — tanpa keranjang",
+        note: "Sudah tayang TANPA keranjang — video tayang sebelum produk masuk etalase.",
+        url: "https://www.tiktok.com/@eldiablo27l/video/7716854172347272454"
+      };
+      var NAME_BY_FOLDER = {};
+      FALLBACK.episodes.forEach(function (e) { NAME_BY_FOLDER[e.folder] = e.name; });
+
+      /* ---------- Normalisasi: samakan bentuk data live & cadangan ---------- */
+
+      function humanizeFolder(folder) {
+        var s = String(folder || "").replace(/^\d+-/, "").replace(/-/g, " ");
+        return s ? s.charAt(0).toUpperCase() + s.slice(1) : "Episode";
+      }
+      function normEpisode(raw) {
+        var etalase = raw.etalase;
+        var showcase;
+        if (typeof raw.showcase === "boolean") showcase = raw.showcase;
+        else if (etalase === "SUDAH") showcase = true;
+        else if (etalase === "BELUM") showcase = false;
+        else showcase = null;
+        return {
+          ep: String(raw.ep || ""),
+          name: raw.name || NAME_BY_FOLDER[raw.folder] || humanizeFolder(raw.folder),
+          folder: raw.folder || "",
+          schedule: raw.jadwal || raw.schedule || "",
+          script: raw.skrip != null ? !!raw.skrip : !!raw.script,
+          render: !!raw.render,
+          showcase: showcase,
+          postedUrl: raw.posted_url || null,
+          postedFlag: typeof raw.posted === "boolean" ? raw.posted : null,
+          postedChip: raw.postedChip || null,
+          postedKind: raw.postedKind || "",
+          liveNote: raw.liveNote || null,
+          videoUrl: raw.videoUrl || null
+        };
+      }
+      function fmtRating(r) {
+        if (r == null || r === "") return "BELUM VERIFIKASI";
+        if (typeof r === "number") return r.toFixed(1).replace(".", ",");
+        return String(r);
+      }
+      function normProduct(raw) {
+        var commission = "belum tercatat";
+        if (raw.commission_pct != null) commission = String(raw.commission_pct).replace(".", ",") + "%";
+        else if (raw.commission) commission = String(raw.commission);
+        return {
+          ep: String(raw.ep || ""),
+          product: raw.product || "",
+          seller: raw.seller || "",
+          rating: fmtRating(raw.rating),
+          commission: commission,
+          inShowcase: raw.in_showcase != null ? !!raw.in_showcase : !!raw.inShowcase,
+          link: raw.link || ""
+        };
+      }
+      function normShopee(raw) {
+        if (!raw) return null;
+        var items = [];
+        if (Array.isArray(raw.items)) {
+          items = raw.items.map(function (it) {
+            return { ep: String(it.ep || ""), product: it.product || "", keyword: it.keyword || "", status: it.status || "" };
+          });
+        } else if (raw.products) {
+          Object.keys(raw.products).sort().forEach(function (ep) {
+            var p = raw.products[ep];
+            items.push({ ep: ep, product: p.product || "", keyword: p.search_keyword || "", status: p.status || "" });
+          });
+        }
+        return {
+          account: raw.account || "",
+          affiliateName: raw.affiliate_name || raw.affiliateName || "",
+          note: raw.notes || raw.note || "",
+          items: items
+        };
+      }
+      function normBoard(raw) {
+        return {
+          updated_at: raw.updated_at || "",
+          episodes: (raw.episodes || []).map(normEpisode),
+          products: (raw.products || []).map(normProduct),
+          captions: raw.captions || {},
+          shopee: normShopee(raw.shopee)
+        };
+      }
+
+      /* ---------- Util DOM + toast + salin (untuk caption/link/kata kunci) ---------- */
+
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      }
+      function chip(text, kind) { return el("span", "chip" + (kind ? " " + kind : ""), text); }
+
+      var toastEl = document.getElementById("toast");
+      var toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 3200);
+      }
+      function copyText(text, okMsg) {
+        function done() { showToast(okMsg); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); }
+          catch (e) { showToast("Gagal menyalin — salin manual dari teksnya."); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else { fallback(); }
+      }
+      function copyButton(label, text, primary) {
+        var b = el("button", primary ? "primary" : "", label);
+        b.type = "button";
+        b.addEventListener("click", function () { copyText(text, "Tersalin — " + label + " siap ditempel."); });
+        return b;
+      }
+
+      /* ---------- Kirim perintah ke koleksi commands ---------- */
+
+      function fsString(v) { return { stringValue: String(v == null ? "" : v) }; }
+
+      function sendCommand(episode, kind, text, btn) {
+        var oldLabel = btn ? btn.textContent : "";
+        if (btn) { btn.disabled = true; btn.textContent = "Mengirim…"; }
+        var body = {
+          fields: {
+            episode: fsString(episode),
+            kind: fsString(kind),
+            text: fsString(text),
+            status: fsString("menunggu"),
+            created_at: fsString(new Date().toISOString())
+          }
+        };
+        fetch(COMMANDS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        }).then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        }).then(function () {
+          if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
+          showToast("Perintah terkirim ke met — statusnya muncul di daftar Permintaan saya.");
+          loadRequests();
+        }).catch(function () {
+          if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
+          showToast("Gagal mengirim perintah ke database Jakarta. Cek koneksi, lalu coba lagi.");
+        });
+      }
+      function cmdButton(label, episode, kind, text, primary) {
+        var b = el("button", primary ? "primary" : "", label);
+        b.type = "button";
+        b.addEventListener("click", function () { sendCommand(episode, kind, text, b); });
+        return b;
+      }
+
+      /* ---------- Render papan ---------- */
+
+      function renderStats(board) {
+        var total = board.episodes.length;
+        var skrip = board.episodes.filter(function (e) { return e.script; }).length;
+        var render = board.episodes.filter(function (e) { return e.render; }).length;
+        var etalase = board.products.filter(function (p) { return p.inShowcase; }).length;
+        var posted = board.episodes.filter(function (e) { return !!e.postedUrl; }).length;
+        document.getElementById("statSkrip").textContent = skrip + "/" + total;
+        document.getElementById("statRender").textContent = render + "/" + total;
+        document.getElementById("statEtalase").textContent = etalase + "/" + board.products.length;
+        document.getElementById("statPosted").textContent = String(posted);
+      }
+
+      function renderEpisodes(board) {
+        var wrap = document.getElementById("episodes");
+        wrap.innerHTML = "";
+        board.episodes.forEach(function (e) {
+          var card = el("article", "card");
+          var head = el("div", "card-head");
+          head.appendChild(el("span", "ep-badge", "Ep" + e.ep));
+          head.appendChild(el("h3", "", e.name));
+          head.appendChild(el("span", "platform-tag tt", "TikTok"));
+          card.appendChild(head);
+          card.appendChild(el("p", "meta", e.schedule + (e.folder ? " · folder " + e.folder : "")));
+
+          var chips = el("div", "chips");
+          chips.appendChild(chip(e.script ? "Skrip ✓" : "Skrip —", e.script ? "ok" : ""));
+          chips.appendChild(chip(e.render ? "Render ✓" : "Render belum", e.render ? "ok" : "warn"));
+          if (e.showcase === null) chips.appendChild(chip("Etalase —"));
+          else chips.appendChild(chip(e.showcase ? "Etalase SUDAH" : "Etalase BELUM", e.showcase ? "ok" : "bad"));
+          var isEp02Note = e.ep === "02" && !e.postedUrl;
+          if (e.postedUrl) chips.appendChild(chip("Terposting ✓", "ok"));
+          else if (isEp02Note) chips.appendChild(chip(EP02_NOTE.chip, "bad"));
+          else if (e.postedChip) chips.appendChild(chip(e.postedChip, e.postedKind || ""));
+          else if (e.postedFlag === null) chips.appendChild(chip("Terposting —"));
+          else chips.appendChild(chip(e.postedFlag ? "Terposting ✓" : "Belum terposting", e.postedFlag ? "ok" : ""));
+          card.appendChild(chips);
+
+          var noteText = e.liveNote || (isEp02Note ? EP02_NOTE.note : null);
+          var videoUrl = e.postedUrl || e.videoUrl || (isEp02Note ? EP02_NOTE.url : null);
+          if (noteText && videoUrl) {
+            var alertBox = el("div", "alert");
+            alertBox.appendChild(document.createTextNode(noteText + " "));
+            var a = el("a", "", "Lihat video");
+            a.href = videoUrl; a.target = "_blank"; a.rel = "noopener";
+            alertBox.appendChild(a);
+            card.appendChild(alertBox);
+          } else if (e.postedUrl) {
+            var metaLine = el("p", "meta");
+            var link = el("a", "", "Lihat video yang tayang");
+            link.href = e.postedUrl; link.target = "_blank"; link.rel = "noopener";
+            metaLine.appendChild(link);
+            card.appendChild(metaLine);
+          }
+
+          card.appendChild(el("p", "cmd-label", "Perintah untuk Ep" + e.ep));
+          var grid = el("div", "cmd-grid");
+          grid.appendChild(cmdButton("Posting sekarang", e.ep, "posting", "Posting sekarang Ep" + e.ep, true));
+          grid.appendChild(cmdButton("Tambahkan ke etalase", e.ep, "etalase", "Tambahkan ke etalase Ep" + e.ep));
+          grid.appendChild(cmdButton("Cek keranjang", e.ep, "cek_keranjang", "Cek keranjang Ep" + e.ep));
+          grid.appendChild(cmdButton("Render", e.ep, "render", "Render Ep" + e.ep));
+          card.appendChild(grid);
+
+          wrap.appendChild(card);
+        });
+      }
+
+      var GATE = [
+        "Produk episode ini SUDAH masuk etalase (gerbang etalase — tanpa ini paket ditolak “siap posting”)",
+        "Produk di video persis sama dengan produk di etalase",
+        "Caption tanpa #iklan — disclosure hanya via tombol komersial TikTok + label AI saat posting",
+        "Video menampilkan fungsi produk yang bergerak, bukan foto diam",
+        "Musik dari dalam aplikasi TikTok saat posting, volume di bawah narasi",
+        "Setelah tayang: verifikasi keranjang kuning benar-benar muncul"
+      ];
+      function renderPackages(board) {
+        var wrap = document.getElementById("packages");
+        wrap.innerHTML = "";
+        var eps = Object.keys(board.captions).sort();
+        if (!eps.length) {
+          wrap.appendChild(el("p", "empty-note", "Belum ada caption paket posting di data papan."));
+          return;
+        }
+        eps.forEach(function (ep) {
+          var prod = null;
+          board.products.forEach(function (p) { if (p.ep === ep) prod = p; });
+          var card = el("article", "card");
+          var head = el("div", "card-head");
+          head.appendChild(el("span", "ep-badge", "Ep" + ep));
+          head.appendChild(el("h3", "", prod ? prod.product : ""));
+          card.appendChild(head);
+
+          card.appendChild(el("p", "cmd-label", "Caption posting"));
+          card.appendChild(el("div", "caption-box", board.captions[ep]));
+          var grid = el("div", "cmd-grid");
+          grid.style.marginTop = "10px";
+          grid.appendChild(copyButton("Salin caption Ep" + ep, board.captions[ep], true));
+          if (prod && prod.link) grid.appendChild(copyButton("Salin link produk", prod.link));
+          card.appendChild(grid);
+
+          card.appendChild(el("p", "cmd-label", "Ceklist gerbang"));
+          var ul = el("ul", "gate");
+          GATE.forEach(function (g) { ul.appendChild(el("li", "", g)); });
+          card.appendChild(ul);
+          wrap.appendChild(card);
+        });
+      }
+
+      function renderShowcase(board) {
+        var wrap = document.getElementById("showcase");
+        wrap.innerHTML = "";
+        board.products.forEach(function (p) {
+          var card = el("article", "card");
+          var head = el("div", "card-head");
+          head.appendChild(el("span", "ep-badge", "Ep" + p.ep));
+          head.appendChild(el("h3", "", p.product));
+          card.appendChild(head);
+          var dl = el("dl", "kv");
+          [["Seller", p.seller], ["Rating", p.rating], ["Komisi", p.commission]].forEach(function (pair) {
+            dl.appendChild(el("dt", "", pair[0]));
+            dl.appendChild(el("dd", "", pair[1]));
+          });
+          card.appendChild(dl);
+          var chips = el("div", "chips");
+          chips.appendChild(chip(p.inShowcase ? "Di etalase: SUDAH" : "Di etalase: BELUM", p.inShowcase ? "ok" : "bad"));
+          card.appendChild(chips);
+          var grid = el("div", "cmd-grid");
+          grid.style.marginTop = "10px";
+          var linkBtn = el("button", "", "Buka link produk");
+          linkBtn.type = "button";
+          linkBtn.addEventListener("click", function () { window.open(p.link, "_blank", "noopener"); });
+          grid.appendChild(linkBtn);
+          grid.appendChild(cmdButton("Kirim perintah etalase", p.ep, "etalase", "Tambahkan ke etalase Ep" + p.ep));
+          card.appendChild(grid);
+          wrap.appendChild(card);
+        });
+      }
+
+      function renderShopee(board) {
+        var wrap = document.getElementById("shopee");
+        wrap.innerHTML = "";
+        var s = board.shopee;
+        if (!s) {
+          wrap.appendChild(el("p", "empty-note", "Data Shopee belum ada di papan."));
+          return;
+        }
+        var card = el("article", "card");
+        var head = el("div", "card-head");
+        head.appendChild(el("h3", "", "Akun " + s.account));
+        head.appendChild(el("span", "platform-tag sp", "Shopee"));
+        card.appendChild(head);
+        var dl = el("dl", "kv");
+        dl.appendChild(el("dt", "", "Nama afiliasi"));
+        dl.appendChild(el("dd", "", s.affiliateName));
+        card.appendChild(dl);
+        if (s.note) {
+          var note = el("div", "alert");
+          note.style.background = "var(--warn-bg)"; note.style.color = "var(--warn)";
+          note.textContent = s.note;
+          card.appendChild(note);
+        }
+        wrap.appendChild(card);
+
+        s.items.forEach(function (it) {
+          var c = el("article", "card");
+          var h = el("div", "card-head");
+          h.appendChild(el("span", "ep-badge", "Ep" + it.ep));
+          h.appendChild(el("h3", "", it.product));
+          h.appendChild(el("span", "platform-tag sp", "Shopee"));
+          c.appendChild(h);
+          var d = el("dl", "kv");
+          d.appendChild(el("dt", "", "Kata kunci aplikasi"));
+          d.appendChild(el("dd", "", it.keyword));
+          d.appendChild(el("dt", "", "Status"));
+          d.appendChild(el("dd", "", it.status));
+          c.appendChild(d);
+          var grid = el("div", "cmd-grid");
+          grid.style.marginTop = "10px";
+          grid.appendChild(copyButton("Salin kata kunci", it.keyword, true));
+          grid.appendChild(cmdButton("Kirim perintah Shopee", it.ep, "bebas", "Urus Shopee Ep" + it.ep + " (posting lewat aplikasi)"));
+          c.appendChild(grid);
+          wrap.appendChild(c);
+        });
+      }
+
+      function renderBoard(board) {
+        renderStats(board);
+        renderEpisodes(board);
+        renderPackages(board);
+        renderShowcase(board);
+        renderShopee(board);
+      }
+
+      /* ---------- Ambil papan dari Firestore ---------- */
+
+      var stampEl = document.getElementById("stamp");
+      var noticeEl = document.getElementById("notice");
+      var noticeTitle = document.getElementById("noticeTitle");
+      var noticeText = document.getElementById("noticeText");
+
+      function setNoticeLive(updatedAt) {
+        noticeEl.classList.add("ok");
+        noticeTitle.textContent = "Tersambung ke database Jakarta";
+        noticeText.textContent = "Versi publik yang hidup: papan dibaca langsung dari Firestore (region Jakarta), dan perintah dari halaman ini masuk ke kotak surat cloud untuk dijalankan met — statusnya diperbarui met dari sisi Muse dan tampil di daftar Permintaan saya.";
+        stampEl.textContent = "Papan pantau TikTok + Shopee Affiliate · data per " + updatedAt + " dari database Jakarta";
+      }
+      function setNoticeFallback() {
+        noticeEl.classList.remove("ok");
+        noticeTitle.textContent = "Data cadangan";
+        noticeText.textContent = "Database Jakarta belum terjangkau dari perangkat ini, jadi papan menampilkan data cadangan tertanam per 8 Des 2026. Tombol perintah tetap mencoba mengirim ke database Jakarta — bila gagal, toast-nya akan bilang begitu.";
+        stampEl.textContent = "Papan pantau TikTok + Shopee Affiliate · data cadangan per 8 Des 2026 (database Jakarta belum terjangkau)";
+      }
+
+      function loadBoard() {
+        return fetch(BOARD_URL).then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        }).then(function (doc) {
+          var raw = doc && doc.fields && doc.fields.data && doc.fields.data.stringValue;
+          if (!raw) throw new Error("field data kosong");
+          var data = JSON.parse(raw);
+          renderBoard(normBoard(data));
+          setNoticeLive(data.updated_at || "terbaru");
+        }).catch(function () {
+          renderBoard(normBoard(FALLBACK));
+          setNoticeFallback();
+        });
+      }
+
+      /* ---------- Daftar Permintaan saya ---------- */
+
+      var KIND_LABELS = {
+        posting: "Posting",
+        etalase: "Etalase",
+        cek_keranjang: "Cek keranjang",
+        render: "Render",
+        bebas: "Perintah bebas",
+        uji_jembatan: "Uji jembatan"
+      };
+      function unwrapStr(v) {
+        if (!v) return "";
+        if (typeof v.stringValue === "string") return v.stringValue;
+        if (typeof v.integerValue === "string") return v.integerValue;
+        if (typeof v.doubleValue === "number") return String(v.doubleValue);
+        if (typeof v.timestampValue === "string") return v.timestampValue;
+        return "";
+      }
+      function fmtTime(iso) {
+        if (!iso) return "";
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return iso;
+        return d.toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      }
+      function statusChipKind(status) {
+        if (status === "selesai") return "ok";
+        if (status === "menunggu") return "warn";
+        if (status === "gagal") return "bad";
+        return "";
+      }
+      function loadRequests() {
+        var wrap = document.getElementById("requests");
+        return fetch(COMMANDS_URL + "&pageSize=100").then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        }).then(function (json) {
+          var docs = (json.documents || []).map(function (doc) {
+            var f = doc.fields || {};
+            return {
+              episode: unwrapStr(f.episode),
+              kind: unwrapStr(f.kind),
+              text: unwrapStr(f.text),
+              status: unwrapStr(f.status) || "menunggu",
+              note: unwrapStr(f.result_note),
+              created: unwrapStr(f.created_at) || doc.createTime || ""
+            };
+          });
+          docs.sort(function (a, b) {
+            return String(b.created).localeCompare(String(a.created));
+          });
+          wrap.innerHTML = "";
+          if (!docs.length) {
+            wrap.appendChild(el("p", "empty-note", "Belum ada perintah terkirim dari halaman ini. Kirim perintah pertama lewat tombol di kartu episode atau kotak perintah bebas di atas."));
+            return;
+          }
+          docs.forEach(function (c) {
+            var item = el("div", "req-item");
+            var head = el("div", "req-head");
+            if (c.episode) head.appendChild(el("span", "ep-badge", "Ep" + c.episode));
+            head.appendChild(el("span", "req-kind", KIND_LABELS[c.kind] || c.kind || "Perintah"));
+            head.appendChild(chip("Status: " + c.status, statusChipKind(c.status)));
+            if (c.created) head.appendChild(el("span", "req-time", fmtTime(c.created)));
+            item.appendChild(head);
+            item.appendChild(el("div", "req-text", c.text));
+            if (c.note) {
+              var note = el("div", "req-note");
+              note.appendChild(el("span", "lbl", "Catatan hasil dari met"));
+              note.appendChild(document.createTextNode(c.note));
+              item.appendChild(note);
+            }
+            wrap.appendChild(item);
+          });
+        }).catch(function () {
+          wrap.innerHTML = "";
+          var p = el("p", "empty-note", "Daftar perintah belum bisa dimuat — database Jakarta belum terjangkau dari perangkat ini. Coba tombol Muat ulang.");
+          wrap.appendChild(p);
+        });
+      }
+
+      /* ---------- Perintah bebas ---------- */
+
+      var sendFreeBtn = document.getElementById("sendFree");
+      sendFreeBtn.addEventListener("click", function () {
+        var v = document.getElementById("freeCmd").value.trim();
+        if (!v) { showToast("Tulis dulu perintahnya, boss."); return; }
+        sendCommand("", "bebas", v, sendFreeBtn);
+        document.getElementById("freeCmd").value = "";
+      });
+      document.getElementById("clearFree").addEventListener("click", function () {
+        document.getElementById("freeCmd").value = "";
+        document.getElementById("freeCmd").focus();
+      });
+
+      /* ---------- Muat ulang ---------- */
+
+      function refreshAll() {
+        showToast("Memuat ulang papan + daftar perintah dari database Jakarta…");
+        loadBoard();
+        loadRequests();
+      }
+      document.getElementById("reloadBtn").addEventListener("click", refreshAll);
+      document.getElementById("reloadReqBtn").addEventListener("click", function () { loadRequests(); });
+
+      /* ---------- Kalender 30 hari (tetap, dari kalender produksi) ---------- */
+
+      var TOPICS = [
+        ["Spion cembung wide angle 180", "blind spot"],
+        ["Sein LED retro", "lampu sein kusam"],
+        ["Holder HP waterproof motor", "HP kehujanan / ojol"],
+        ["Gembok cakram alarm", "motor rawan maling"],
+        ["Sarung tangan retro kulit", "tangan belang & licin"],
+        ["Spion bar-end cafe racer", "spion bawaan getar"],
+        ["Jas hujan setelan motor", "kehujanan di jalan"],
+        ["Lampu kabut mini LED", "jalan gelap berkabut"],
+        ["USB charger motor waterproof", "HP lowbat di jalan"],
+        ["Tank bag mini magnet", "saku penuh saat riding"],
+        ["Cover motor waterproof", "motor kehujanan di parkiran"],
+        ["Knee protector touring", "lutut angin & benturan"],
+        ["Balaclava / buff motor", "debu & panas"],
+        ["Phone holder anti getar", "kamera HP rusak getaran"],
+        ["Rantai + gemuk rantai kit", "rantai kering berisik"],
+        ["Ban dalam tubeless tambal kit", "ban bocor tengah jalan"],
+        ["Kaca helm anti embun (pinlock style)", "helm berembun"],
+        ["Sarung jok motor anti air", "jok basah & retak"],
+        ["Tas helm waterproof", "helm kehujanan"],
+        ["Lampu rem tambahan LED", "kurang terlihat dari belakang"],
+        ["Klakson keong motor", "klakson bawaan pelan"],
+        ["Grip gas retro karet", "grip licin & getar"],
+        ["Mudguard / spakbor tambahan", "cipratan lumpur"],
+        ["Standar samping sepatu (side stand shoe)", "standar amblas di tanah"],
+        ["Kunci helm anti maling (helmet lock)", "helm ditaruh sembarangan"],
+        ["Kaca spion lipat trail", "spion patah kena ranting"],
+        ["Bantalan tangki (tank pad)", "tangki lecet gesekan"],
+        ["Lampu sein running LED", "sein kurang mencolok"],
+        ["Windshield mini universal", "angin dada saat touring"],
+        ["Tali strap bagasi motor (cargo net)", "barang bawaan susah diikat"]
+      ];
+      var SLOT_TIMES = ["11:30", "16:30", "19:30"];
+      var ANGLE_NAMES = { A: "masalah harian rider", B: "musim hujan / ojol", C: "gaya custom & touring" };
+      var ANGLE_PATTERNS = ["ABC", "BCA", "CAB"];
+
+      var calWrap = document.getElementById("calendar");
+      var DAY_NAMES = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+      var MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      for (var day = 1; day <= 30; day++) {
+        var date = new Date(2026, 11, 8 + day); /* Hari 1 = 9 Des 2026 */
+        var det = el("details", "day");
+        if (day <= 3) det.open = true;
+        var sum = el("summary");
+        sum.appendChild(el("span", "", "Hari " + day));
+        sum.appendChild(el("span", "when", DAY_NAMES[date.getDay()] + " " + date.getDate() + " " + MONTH_NAMES[date.getMonth()] + " " + date.getFullYear()));
+        det.appendChild(sum);
+        var slots = el("div", "slots");
+        var pattern = ANGLE_PATTERNS[(day - 1) % 3];
+        for (var s = 0; s < 3; s++) {
+          var topic = TOPICS[((day - 1) % 10) * 3 + s];
+          var slot = el("div", "slot");
+          var line1 = el("div");
+          line1.appendChild(el("span", "time", SLOT_TIMES[s] + " WIB"));
+          line1.appendChild(document.createTextNode(" — " + topic[0]));
+          slot.appendChild(line1);
+          slot.appendChild(el("div", "prob", "Masalah: " + topic[1] + " · Sudut " + pattern[s] + ": " + ANGLE_NAMES[pattern[s]]));
+          slots.appendChild(slot);
+        }
+        det.appendChild(slots);
+        calWrap.appendChild(det);
+      }
+
+      /* ---------- Muat awal: tampilkan cadangan sekejap, lalu data hidup ---------- */
+
+      renderBoard(normBoard(FALLBACK));
+      loadBoard();
+      loadRequests();
+    </script>
+  </body>
+</html>
