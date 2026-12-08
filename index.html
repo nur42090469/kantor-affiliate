@@ -518,13 +518,13 @@
             var alertBox = el("div", "alert");
             alertBox.appendChild(document.createTextNode(noteText + " "));
             var a = el("a", "", "Lihat video");
-            a.href = videoUrl; a.target = "_blank"; a.rel = "noopener";
+            a.href = videoUrl; a.rel = "noopener";
             alertBox.appendChild(a);
             card.appendChild(alertBox);
           } else if (e.postedUrl) {
             var metaLine = el("p", "meta");
             var link = el("a", "", "Lihat video yang tayang");
-            link.href = e.postedUrl; link.target = "_blank"; link.rel = "noopener";
+            link.href = e.postedUrl; link.rel = "noopener";
             metaLine.appendChild(link);
             card.appendChild(metaLine);
           }
@@ -606,11 +606,10 @@
           card.appendChild(chips);
           var grid = el("div", "cmd-grid");
           grid.style.marginTop = "10px";
-          var linkBtn = el("button", "", "Buka link produk");
+          var linkBtn = el("button", "primary", "Tambahkan ke etalase — buka produknya di TikTok");
           linkBtn.type = "button";
-          linkBtn.addEventListener("click", function () { window.open(p.link, "_blank", "noopener"); });
+          linkBtn.addEventListener("click", function () { window.location.href = p.link; });
           grid.appendChild(linkBtn);
-          grid.appendChild(cmdButton("Kirim perintah etalase", p.ep, "etalase", "Tambahkan ke etalase Ep" + p.ep));
           card.appendChild(grid);
           wrap.appendChild(card);
         });
@@ -886,12 +885,12 @@
   <h2 style="margin:0 0 6px;font-size:18px">Jalan pintas ke aplikasi</h2>
   <p style="margin:0 0 12px;font-size:13px;opacity:.75">Tombol perintah di papan ini mengirim perintah ke met. Tombol di bawah membuka aplikasi TikTok/Shopee langsung di tempat yang dituju (di HP, tautan ini membuka aplikasinya).</p>
   <div style="display:flex;flex-wrap:wrap;gap:8px">
-    <a href="https://www.tiktok.com/@eldiablo27l/video/7716854172347272454" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-size:14px">Cek keranjang Ep02 — buka video di TikTok</a>
-    <a href="https://www.tiktok.com/@eldiablo27l" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-size:14px">Profil TikTok @eldiablo27l</a>
-    <a href="https://shop-id.tokopedia.com/view/product/1736451466271688128" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Produk Ep02 — buka di TikTok Shop</a>
-    <a href="https://shop-id.tokopedia.com/view/product/1729636301404343097" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Produk Ep04 — buka di TikTok Shop</a>
-    <a href="https://shopee.co.id/search?keyword=spion%20cembung%20180%20derajat%20motor" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#ee4d2d;color:#fff;text-decoration:none;font-size:14px">Cari produk Ep02 di Shopee</a>
-    <a href="https://shopee.co.id/search?keyword=gembok%20cakram%20alarm%20ZACRO" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#ee4d2d;color:#fff;text-decoration:none;font-size:14px">Cari produk Ep04 di Shopee</a>
+    <a href="https://www.tiktok.com/@eldiablo27l/video/7716854172347272454" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-size:14px">Cek keranjang Ep02 — buka video di TikTok</a>
+    <a href="https://www.tiktok.com/@eldiablo27l" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-size:14px">Profil TikTok @eldiablo27l</a>
+    <a href="https://shop-id.tokopedia.com/view/product/1736451466271688128" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Produk Ep02 — buka di TikTok Shop</a>
+    <a href="https://shop-id.tokopedia.com/view/product/1729636301404343097" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Produk Ep04 — buka di TikTok Shop</a>
+    <a href="https://shopee.co.id/search?keyword=spion%20cembung%20180%20derajat%20motor" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#ee4d2d;color:#fff;text-decoration:none;font-size:14px">Cari produk Ep02 di Shopee</a>
+    <a href="https://shopee.co.id/search?keyword=gembok%20cakram%20alarm%20ZACRO" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#ee4d2d;color:#fff;text-decoration:none;font-size:14px">Cari produk Ep04 di Shopee</a>
   </div>
 </section>
 
@@ -899,15 +898,15 @@
   <h2 style="margin:0 0 6px;font-size:18px">Tambah ke etalase — buka produknya</h2>
   <p style="margin:0 0 12px;font-size:13px;opacity:.75">Ketuk produknya: aplikasi TikTok terbuka pas di produk itu, lalu ketuk tombol tambah ke etalase/showcase di dalam TikTok-nya. Penambahan resminya memang hanya bisa ditekan di dalam aplikasi TikTok.</p>
   <div style="display:flex;flex-wrap:wrap;gap:8px">
-    <a href="https://shop-id.tokopedia.com/view/product/1736451466271688128" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Ep02 Spion Cembung Motor 180 Derajat Universal An — buka di TikTok</a>
-    <a href="https://shop-id.tokopedia.com/view/product/1736060672949716701" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Ep03 Holder HP Motor Waterproof Anti Air 360 SOTH — buka di TikTok</a>
-    <a href="https://shop-id.tokopedia.com/view/product/1729636301404343097" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Ep04 ZACRO Gembok Cakram Alarm Disc Lock 110dB — buka di TikTok</a>
-    <a href="https://www.tokopedia.com/day-part-336/lampu-sein-classic-gt-mini-45-led-import-bornfree-mika-kuning-dan-putih-lampu-sen-gt-mini-klasik-45-led-samping-led-lampu-reting-reteng-gt-mata-kucing-pnp-honda-gl-100-gl-125-cb-monkay-monkey-japstyle-turn-signal-gt-mini-impor-bornfree-motor-jadul-besi-1732240052420511476" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Ep05 Lampu Sein Classic GT Mini 45 LED Bornfree — buka di TikTok</a>
-    <a href="https://www.tokopedia.com/rexsleather/rexs-gloves-sarung-tangan-motor-kulit-asli-pria-wanita-full-finger-stylish-safety-1729908357847418741" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Ep06 Rexs Gloves Sarung Tangan Kulit Domba Asli F — buka di TikTok</a>
-    <a href="https://www.tokopedia.com/luckyguys/spion-jalu-bulat-cembung-universal-bar-end-rizoma" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Ep07 Spion Jalu Bulat Bar End Cafe Racer — buka di TikTok</a>
-    <a href="https://shop-id.tokopedia.com/view/product/1735195962378519552" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Ep08 MYRO Jas Hujan Setelan — buka di TikTok</a>
-    <a href="https://shop-id.tokopedia.com/pdp/lampu-tembak-sorot-3-mata-led-xy-11-waterproof-hemat-energi/1733401518880883895" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Ep09 Lampu Tembak Sorot Kabut 3 Mata LED XY-11 Vi — buka di TikTok</a>
-    <a href="https://shop-id.tokopedia.com/pdp/usb-charger-motor-2-port-4-2a-otoheroes-tahan-air-layar-led-voltase-pengisian-aman/1730915753749218427" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Ep10 OTOHEROES USB Charger Motor 2 Port 4.2A Volt — buka di TikTok</a>
+    <a href="https://shop-id.tokopedia.com/view/product/1736451466271688128" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Ep02 Spion Cembung Motor 180 Derajat Universal An — buka di TikTok</a>
+    <a href="https://shop-id.tokopedia.com/view/product/1736060672949716701" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Ep03 Holder HP Motor Waterproof Anti Air 360 SOTH — buka di TikTok</a>
+    <a href="https://shop-id.tokopedia.com/view/product/1729636301404343097" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Ep04 ZACRO Gembok Cakram Alarm Disc Lock 110dB — buka di TikTok</a>
+    <a href="https://www.tokopedia.com/day-part-336/lampu-sein-classic-gt-mini-45-led-import-bornfree-mika-kuning-dan-putih-lampu-sen-gt-mini-klasik-45-led-samping-led-lampu-reting-reteng-gt-mata-kucing-pnp-honda-gl-100-gl-125-cb-monkay-monkey-japstyle-turn-signal-gt-mini-impor-bornfree-motor-jadul-besi-1732240052420511476" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Ep05 Lampu Sein Classic GT Mini 45 LED Bornfree — buka di TikTok</a>
+    <a href="https://www.tokopedia.com/rexsleather/rexs-gloves-sarung-tangan-motor-kulit-asli-pria-wanita-full-finger-stylish-safety-1729908357847418741" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Ep06 Rexs Gloves Sarung Tangan Kulit Domba Asli F — buka di TikTok</a>
+    <a href="https://www.tokopedia.com/luckyguys/spion-jalu-bulat-cembung-universal-bar-end-rizoma" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Ep07 Spion Jalu Bulat Bar End Cafe Racer — buka di TikTok</a>
+    <a href="https://shop-id.tokopedia.com/view/product/1735195962378519552" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Ep08 MYRO Jas Hujan Setelan — buka di TikTok</a>
+    <a href="https://shop-id.tokopedia.com/pdp/lampu-tembak-sorot-3-mata-led-xy-11-waterproof-hemat-energi/1733401518880883895" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Ep09 Lampu Tembak Sorot Kabut 3 Mata LED XY-11 Vi — buka di TikTok</a>
+    <a href="https://shop-id.tokopedia.com/pdp/usb-charger-motor-2-port-4-2a-otoheroes-tahan-air-layar-led-voltase-pengisian-aman/1730915753749218427" rel="noopener" style="padding:10px 14px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-size:14px">Ep10 OTOHEROES USB Charger Motor 2 Port 4.2A Volt — buka di TikTok</a>
   </div>
 </section>
 </body>
