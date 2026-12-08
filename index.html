@@ -619,6 +619,7 @@
             created_at: fsString(new Date().toISOString())
           }
         };
+        var cmdPayload = { episode: episode, kind: kind, text: text, status: "menunggu", created_at: new Date().toISOString() };
         fetch(COMMANDS_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -631,8 +632,19 @@
           showToast("Perintah terkirim ke met — statusnya muncul di daftar Permintaan saya.");
           loadRequests();
         }).catch(function () {
-          if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
-          showToast("Gagal mengirim perintah ke database Jakarta. Cek koneksi, lalu coba lagi.");
+          // Jalur cadangan perintah: kotak surat ntfy (bukan Google)
+          return fetch("https://ntfy.sh/tols-ceceph-9k2qx7m4d1", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ topic: "tols-ceceph-9k2qx7m4d1", title: "Perintah " + (kind || "bebas") + " Ep" + (episode || "-"), message: JSON.stringify(cmdPayload), tags: ["bell"] })
+          }).then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
+            showToast("Perintah terkirim ke met via jalur cadangan — met akan memasukkannya ke daftar Permintaan saya.");
+          }).catch(function () {
+            if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
+            showToast("Gagal mengirim perintah di semua jalur. Sampaikan lewat chat Muse ke met.");
+          });
         });
       }
       function cmdButton(label, episode, kind, text, primary) {
